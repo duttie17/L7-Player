@@ -78,8 +78,6 @@ private fun L7App(incoming: Uri?) {
     val player = remember {
         ExoPlayer.Builder(context).build().apply {
             setVideoEffects(listOf(Brightness(brightness), Contrast(contrast), HslAdjustment.Builder().build()))
-            setSeekBackIncrementMs(10_000)
-            setSeekForwardIncrementMs(10_000)
             volume = 1f
         }
     }
