@@ -179,7 +179,7 @@ private fun L7App(incoming: Uri?) {
                 colors = CardDefaults.cardColors(containerColor = Color.Black)) {
                 AndroidView(
                     factory = { ctx -> PlayerView(ctx).apply {
-                        player = this@L7App.player
+                        this.player = player
                         useController = true
                         controllerShowTimeoutMs = 3500
                         setShowBuffering(PlayerView.SHOW_BUFFERING_ALWAYS)
