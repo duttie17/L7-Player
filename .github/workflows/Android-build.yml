@@ -5,6 +5,7 @@ on:
   push:
     paths:
       - 'L7-Player-source.zip'
+      - 'L7Player-overrides/**'
       - '.github/workflows/**'
 
 jobs:
@@ -23,6 +24,9 @@ jobs:
 
       - name: Extract project
         run: unzip -q L7-Player-source.zip
+
+      - name: Apply maintained source overrides
+        run: cp -R L7Player-overrides/. L7Player/
 
       - name: Upload extracted source for review
         uses: actions/upload-artifact@v4
